@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Valentine</title>
+
+<style>
+
+  body {
+
+    margin: 0;
+
+    height: 100vh;
+
+    font-family: "Poppins", Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #f8cdda;
+
+    overflow: hidden;
+
+  }
+
+  /* BIG PINK CARD */
+
+  .card {
+
+    background: #ffd6e8;
+
+    border-radius: 25px;
+
+    padding: 40px 30px;
+
+    width: 90vw;
+
+    height: 85vh;
+
+    max-width: 500px;
+
+    max-height: 700px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+
+    position: relative; /* IMPORTANT for NO button boundary */
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+  }
+
+  .emoji {
+
+    font-size: 45px;
+
+    margin-bottom: 10px;
+
+  }
+
+  h1 {
+
+    font-size: 24px;
+
+    margin-bottom: 30px;
+
+  }
+
+  .buttons {
+
+    position: relative;
+
+    height: 120px;
+
+  }
+
+  button {
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 12px 26px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+  }
+
+  #yes {
+
+    background: #ff5e78;
+
+    color: white;
+
+  }
+
+  #no {
+
+    background: #eee;
+
+    position: absolute;
+
+    left: 180px;
+
+    top: 20px;
+
+  }
+
+  .hint {
+
+    font-size: 13px;
+
+    color: #777;
+
+    margin-top: 20px;
+
+  }
+
+  /* Celebration */
+
+  #celebrate {
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+  }
+
+  #celebrate h1 {
+
+    color: #ff5e78;
+
+    font-size: 28px;
+
+  }
+
+  .party {
+
+    font-size: 60px;
+
+    animation: pop 1s infinite alternate;
+
+    margin: 15px 0;
+
+  }
+
+  @keyframes pop {
+
+    from { transform: scale(1); }
+
+    to { transform: scale(1.3); }
+
+  }
+
+  .back {
+
+    margin-top: 25px;
+
+    background: #fff;
+
+    color: #333;
+
+  }
+
+  img {
+
+    width: 200px;
+
+    border-radius: 15px;
+
+    margin-top: 10px;
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="question">
+
+  <div class="emoji">🐱💖</div>
+
+  <h1>hey basket, will you be my Valentine?</h1>
+
+  <div class="buttons" id="playArea">
+
+    <button id="yes">Yes</button>
+
+    <button id="no">No</button>
+
+  </div>
+
+  <div class="hint">“No” is a bit shy.. try again</div>
+
+</div>
+
+<div class="card" id="celebrate">
+
+  <h1>YAY!!! 🎉</h1>
+
+  <div class="party">🥳💗🎊</div>
+
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyOWQ2M2YweWk1MjA3Mjc2aTB0bTdrcHppNDAyZ3gwNTQ0bGIyemg4ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MwHRlY9M6GT8T7a3vN/giphy.gif">
+
+  <p>You just made me the happiest person ❤️</p>
+
+  <button class="back" onclick="reset()">Try again</button>
+
+</div>
+
+<script>
+
+  const noBtn = document.getElementById("no");
+
+  const playArea = document.getElementById("playArea");
+
+  const question = document.getElementById("question");
+
+  const celebrate = document.getElementById("celebrate");
+
+  function moveNo() {
+
+    const areaRect = playArea.getBoundingClientRect();
+
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const maxX = areaRect.width - btnRect.width;
+
+    const maxY = areaRect.height - btnRect.height;
+
+    const x = Math.random() * maxX;
+
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+
+    noBtn.style.top = y + "px";
+
+  }
+
+  // Mouse
+
+  noBtn.addEventListener("mouseover", moveNo);
+
+  // Touch (mobile)
+
+  playArea.addEventListener("touchstart", moveNo);
+
+  document.getElementById("yes").addEventListener("click", () => {
+
+    question.style.display = "none";
+
+    celebrate.style.display = "flex";
+
+  });
+
+  function reset() {
+
+    celebrate.style.display = "none";
+
+    question.style.display = "flex";
+
+  }
+
+</script>
+
+</body>
+
+</html>
